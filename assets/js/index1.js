@@ -1,4 +1,4 @@
-// --- Typing Effect for Slide 1 ---
+// --- Typing Effect for Hero ---
 const typingText = document.querySelector('.typing-text');
 const words = ['Web Design', 'Creative Branding', 'Brand Assets', 'Basic Media & Audio Edits'];
 let wordIndex = 0;
@@ -29,223 +29,97 @@ function type() {
 }
 document.addEventListener('DOMContentLoaded', type);
 
-// --- GSAP Scroll Architecture ---
-if (typeof gsap !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+// --- Navbar Theme, Active Section & Mobile Drawer ---
+const navbar = document.getElementById('mainNav');
+const navLinks = document.querySelectorAll('.nav-links a');
+const navToggle = document.getElementById('navToggle');
+const sections = Array.from(document.querySelectorAll('.studio-section'));
 
-    const sections = gsap.utils.toArray('.project-section');
-    const navbar = document.getElementById('mainNav');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    const brandLink = document.querySelector('.navbar-brand');
+function setMobileMenuOpen(isOpen) {
+    if (!navbar || !navToggle) return;
+    navbar.classList.toggle('menu-open', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+}
 
-    // Set initial states for all sections except first
-    sections.forEach((section, i) => {
-        if (i === 0) return;
-        const revealBg = section.querySelector('.reveal');
-        const projectText = section.querySelector('.project-info');
+if (navToggle) {
+    navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileMenuOpen(!navbar.classList.contains('menu-open'));
+    });
 
-        if (revealBg) {
-            gsap.set(revealBg, {
-                clipPath: 'inset(100% 0% 0% 0%)',
-                webkitClipPath: 'inset(100% 0% 0% 0%)',
-                immediateRender: true
-            });
-        }
-        if (projectText) {
-            gsap.set(projectText, {
-                opacity: 0,
-                y: 36,
-                pointerEvents: 'none',
-                immediateRender: true
-            });
+    document.addEventListener('click', (e) => {
+        if (navbar && !navbar.contains(e.target)) {
+            setMobileMenuOpen(false);
         }
     });
 
-    ScrollTrigger.config({ ignoreMobileResize: true });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            setMobileMenuOpen(false);
+        }
+    });
+}
 
-    const stepDuration = 1.0;
+navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+        setMobileMenuOpen(false);
+    });
+});
 
-    const tl = gsap.timeline({
-        scrollTrigger: {
-            trigger: '.scroll-wrapper',
-            start: 'top top',
-            end: () => '+=' + (sections.length - 1) * 75 + '%',
-            pin: true,
-            scrub: 0.15,
-            anticipatePin: 1,
-            snap: {
-                snapTo: 1 / (sections.length - 1),
-                duration: { min: 0.18, max: 0.45 },
-                delay: 0.06,
-                ease: 'power2.inOut'
-            },
-            markers: false,
-            onUpdate: (self) => {
-                const currentIndex = Math.min(
-                    Math.round(self.progress * (sections.length - 1)),
-                    sections.length - 1
-                );
-                const currentSection = sections[currentIndex];
+window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+        setMobileMenuOpen(false);
+    }
+});
 
-                if (navbar && currentSection) {
-                    if (currentSection.dataset.section === 'dark') {
-                        navbar.classList.add('dark-nav');
-                    } else {
-                        navbar.classList.remove('dark-nav');
-                    }
+// Track active section and navbar contrast cleanly
+if (sections.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const id = entry.target.id;
+
+                if (navbar) {
+                    navbar.classList.toggle('dark-nav', entry.target.dataset.navTheme === 'dark');
                 }
 
-                navLinks.forEach((link, i) => {
-                    link.classList.toggle('active', i === currentIndex);
+                navLinks.forEach((link) => {
+                    const isMatch = link.getAttribute('href') === `#${id}`;
+                    link.classList.toggle('active', isMatch);
                 });
-            }
+            });
+        },
+        {
+            rootMargin: '-35% 0px -55% 0px',
+            threshold: 0
         }
-    });
+    );
 
-    sections.forEach((section, i) => {
-        if (i === 0) return;
+    sections.forEach((sec) => observer.observe(sec));
+}
 
-        const prevSection = sections[i - 1];
-        const prevText = prevSection.querySelector('.project-info');
-        const revealBg = section.querySelector('.reveal');
-        const projectText = section.querySelector('.project-info');
-        const stepStart = (i - 1) * stepDuration;
+// --- Subtle Editorial Reveal Animations ---
+if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
 
-        if (revealBg && projectText) {
-            // 1. Slide up next background quickly
-            tl.to(revealBg, {
-                clipPath: 'inset(0% 0% 0% 0%)',
-                webkitClipPath: 'inset(0% 0% 0% 0%)',
-                ease: 'power2.inOut',
-                duration: 0.48
-            }, stepStart);
-
-            // 2. Crisp color inversion as the rising background crosses the text
-            if (prevSection.dataset.section !== section.dataset.section) {
-                const targetPalette = section.dataset.section === 'dark'
-                    ? {
-                        '--sec-heading': '#1c1e1b',
-                        '--sec-soft': 'rgba(28, 30, 27, 0.88)',
-                        '--sec-muted': '#5e615a',
-                        '--sec-accent': '#9a7843',
-                        '--bespoke-bg': 'rgba(245, 242, 235, 0.72)'
-                    }
-                    : {
-                        '--sec-heading': '#f4f1ea',
-                        '--sec-soft': 'rgba(244, 241, 234, 0.86)',
-                        '--sec-muted': 'rgba(244, 241, 234, 0.68)',
-                        '--sec-accent': '#c5a46d',
-                        '--bespoke-bg': 'rgba(20, 22, 19, 0.38)'
-                    };
-
-                tl.to(prevSection, {
-                    ...targetPalette,
-                    duration: 0.14,
-                    ease: 'power2.inOut'
-                }, stepStart + 0.16);
-            }
-
-            // 3. Fade out outgoing text quickly once read
-            if (prevText) {
-                tl.to(prevText, {
-                    opacity: 0,
-                    y: -20,
-                    pointerEvents: 'none',
-                    duration: 0.22,
-                    ease: 'power2.in'
-                }, stepStart + 0.34);
-            }
-
-            // 4. Load next content after previous text is cleared
-            tl.to(projectText, {
+    gsap.utils.toArray('.reveal-up').forEach((el) => {
+        gsap.fromTo(
+            el,
+            { opacity: 0, y: 24 },
+            {
                 opacity: 1,
                 y: 0,
-                pointerEvents: 'auto',
-                duration: 0.36,
-                ease: 'power3.out'
-            }, stepStart + 0.58);
-        }
-    });
-
-    setTimeout(() => {
-        ScrollTrigger.refresh();
-    }, 100);
-
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-            if (window.innerWidth >= 768) {
-                setMobileMenuOpen(false);
+                duration: 0.75,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 86%',
+                    once: true
+                }
             }
-            ScrollTrigger.refresh();
-        }, 180);
+        );
     });
-
-    function scrollToSection(index) {
-        const st = tl.scrollTrigger;
-        if (!st) return;
-        const totalScroll = st.end - st.start;
-        const targetProgress = index / (sections.length - 1);
-        const targetScroll = st.start + totalScroll * targetProgress;
-
-        gsap.to(window, {
-            scrollTo: { y: targetScroll, autoKill: false },
-            duration: 0.85,
-            ease: 'power3.inOut'
-        });
-    }
-
-    const navToggle = document.getElementById('navToggle');
-
-    function setMobileMenuOpen(isOpen) {
-        if (!navbar || !navToggle) return;
-        navbar.classList.toggle('menu-open', isOpen);
-        navToggle.setAttribute('aria-expanded', String(isOpen));
-    }
-
-    if (navToggle) {
-        navToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            setMobileMenuOpen(!navbar.classList.contains('menu-open'));
-        });
-
-        document.addEventListener('click', (e) => {
-            if (navbar && !navbar.contains(e.target)) {
-                setMobileMenuOpen(false);
-            }
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                setMobileMenuOpen(false);
-            }
-        });
-    }
-
-    navLinks.forEach((link, index) => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            setMobileMenuOpen(false);
-            scrollToSection(index);
-        });
-    });
-
-    if (brandLink) {
-        brandLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            setMobileMenuOpen(false);
-            scrollToSection(0);
-        });
-    }
-
-    const showcaseCta = document.getElementById('showcaseCta');
-    if (showcaseCta) {
-        showcaseCta.addEventListener('click', (e) => {
-            e.preventDefault();
-            scrollToSection(sections.length - 1);
-        });
-    }
 }
 
 // --- Interactive Services Spotlight ---
@@ -344,5 +218,60 @@ if (floatingContact && floatingContactBtn) {
         if (e.key === 'Escape') {
             setFloatingMenuOpen(false);
         }
+    });
+}
+
+// --- GDPR Basic Cookie Consent + Google Analytics ---
+const CONSENT_KEY = 'simmons_cookie_consent';
+const cookieBanner = document.getElementById('cookieBanner');
+const cookieAccept = document.getElementById('cookieAccept');
+const cookieDecline = document.getElementById('cookieDecline');
+const openCookiePrefs = document.getElementById('openCookiePrefs');
+
+function applyAnalyticsConsent(granted) {
+    if (typeof gtag === 'function') {
+        gtag('consent', 'update', {
+            analytics_storage: granted ? 'granted' : 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+        });
+    }
+}
+
+function showCookieBanner(show) {
+    if (!cookieBanner) return;
+    cookieBanner.classList.toggle('visible', show);
+    cookieBanner.setAttribute('aria-hidden', String(!show));
+}
+
+const savedConsent = localStorage.getItem(CONSENT_KEY);
+if (savedConsent === 'accepted') {
+    applyAnalyticsConsent(true);
+} else if (savedConsent === 'declined') {
+    applyAnalyticsConsent(false);
+} else {
+    setTimeout(() => showCookieBanner(true), 600);
+}
+
+if (cookieAccept) {
+    cookieAccept.addEventListener('click', () => {
+        localStorage.setItem(CONSENT_KEY, 'accepted');
+        applyAnalyticsConsent(true);
+        showCookieBanner(false);
+    });
+}
+
+if (cookieDecline) {
+    cookieDecline.addEventListener('click', () => {
+        localStorage.setItem(CONSENT_KEY, 'declined');
+        applyAnalyticsConsent(false);
+        showCookieBanner(false);
+    });
+}
+
+if (openCookiePrefs) {
+    openCookiePrefs.addEventListener('click', () => {
+        showCookieBanner(true);
     });
 }

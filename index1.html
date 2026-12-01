@@ -4,9 +4,68 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Simmons Studio</title>
+    <title>Simmons Studio | Bespoke Web Design, Branding &amp; Digital Craft</title>
     <meta name="theme-color" content="#141613">
-    <meta name="description" content="Simmons Studio — Bespoke Web Design, Creative Branding, Digital Media and Audio Production.">
+    <meta name="description" content="Simmons Studio is a bespoke digital design studio by William Simmons—crafting responsive websites, creative branding, brand assets, and refined media edits.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="William Simmons">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Simmons Studio">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Simmons Studio | Bespoke Web Design, Branding &amp; Digital Craft">
+    <meta property="og:description" content="Refined, purposeful, and bespoke digital craft—web design, creative branding, brand assets, and media edits.">
+    <meta property="og:image" content="assets/img/logo-gold.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Simmons Studio | Bespoke Web Design, Branding &amp; Digital Craft">
+    <meta name="twitter:description" content="Refined, purposeful, and bespoke digital craft—web design, creative branding, brand assets, and media edits.">
+    <meta name="twitter:image" content="assets/img/logo-gold.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/logo-gold.png">
+    <link rel="apple-touch-icon" href="assets/img/logo-gold.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Simmons Studio",
+      "description": "Bespoke web design, creative branding, brand assets, and foundational media and audio editing.",
+      "email": "contact.simmonsstudio@gmail.com",
+      "telephone": "+447557813671",
+      "founder": {
+        "@type": "Person",
+        "name": "William Simmons"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/william-j-l-simmons/",
+        "https://www.instagram.com/simmons.studio.uk"
+      ]
+    }
+    </script>
+
+    <!-- Google Analytics (Consent Mode v2 - GDPR Compliant) -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CZCFYW7ZBX"></script>
+    <script>
+        gtag('js', new Date());
+        gtag('config', 'G-CZCFYW7ZBX', { anonymize_ip: true });
+    </script>
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,235 +75,243 @@
 </head>
 
 <body>
-    <nav class="navbar" id="mainNav">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="#home">
-                <img class="brand-logo logo-light me-2" src="assets/img/logo26.png" alt="Simmons Studio Logo">
-                <img class="brand-logo logo-dark me-2" src="logo26-dark.png" alt="Simmons Studio Logo">
-                <span class="brand-wordmark">Simmons Studio</span>
-            </a>
-            <button type="button" class="nav-toggle d-md-none" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
-                <span class="nav-toggle-line"></span>
-                <span class="nav-toggle-line"></span>
-            </button>
-            <ul class="nav-links" id="navMenu">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <div id="smooth-wrapper">
-        <div id="smooth-content">
-            <div class="scroll-wrapper">
-
-                <!-- Slide 1: Hero -->
-                <section class="project-section" id="home" data-section="light">
-                    <div class="bg-container slide-1-bg"></div>
-                    <div class="grain-overlay" aria-hidden="true"></div>
-                    <div class="container text-center px-3 px-md-4 project-info">
-                        <img class="img-fluid hero-logo mb-3 mb-md-4" src="assets/img/logo26.png" alt="Simmons Studio Monogram">
-                        <p class="eyebrow-tag mb-2">Simmons Studio</p>
-                        <h1 class="display-5 text-ivory mb-2 mb-md-3">Helping you with</h1>
-                        <h2 class="display-6 hero-typing mb-3 mb-md-4"><span class="typing-text"></span><span class="typing-cursor"></span></h2>
-                        <p class="text-ivory-muted mx-auto px-2 px-md-0 hero-subtitle">
-                            Refined, purposeful, and bespoke digital craft—thoughtfully designed to elevate your brand with effortless clarity.
-                        </p>
-                        <div class="scroll-indicator">
-                            <span>Scroll to explore</span><br>
-                            <i class="mt-2 fa-solid fa-chevron-down"></i>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Slide 2: About -->
-                <section class="project-section" id="about" data-section="light">
-                    <div class="bg-container reveal slide-2-bg"></div>
-                    <div class="grain-overlay" aria-hidden="true"></div>
-                    <div class="container px-3 px-md-4 project-info">
-                        <div class="row align-items-center justify-content-center g-4 g-lg-5">
-                            <div class="col-12 col-md-7 col-lg-5 text-center text-lg-start order-2 order-md-1">
-                                <h2 class="eyebrow-tag mb-2">The Studio</h2>
-                                <h3 class="display-5 text-ivory mb-4">Crafted with <em>Intention.</em></h3>
-                                <p class="lead editorial-quote ps-3 mb-4 text-ivory-soft">
-                                    Good design should feel effortless—built on structure, restraint, and an eye for detail.
-                                </p>
-                                <p class="text-ivory-muted mb-0">
-                                    Before founding Simmons Studio, I spent years performing with the English and Estonian National Ballets. That world taught me how much quiet preparation goes into making something look natural. Today, I bring that same sensibility to digital work—shaping websites, brands, and media that feel composed, personal, and built to last.
-                                </p>
-                            </div>
-                            <div class="col-8 col-sm-6 col-md-5 col-lg-5 offset-lg-1 order-1 order-md-2">
-                                <figure class="portrait-editorial mb-0 mx-auto">
-                                    <div class="portrait-frame">
-                                        <img src="assets/img/profile.png" alt="William Simmons, Founder of Simmons Studio">
-                                    </div>
-                                    <figcaption class="portrait-caption">William Simmons · Founder</figcaption>
-                                </figure>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Slide 3: Services -->
-                <section class="project-section" id="services" data-section="dark">
-                    <div class="bg-container reveal slide-3-bg"></div>
-                    <div class="container px-3 px-md-4 project-info">
-                        <div class="text-center mb-3 mb-md-4">
-                            <h2 class="eyebrow-tag eyebrow-dark mb-1">Studio Disciplines</h2>
-                            <h3 class="display-6 text-ink mb-0">Comprehensive Digital Solutions</h3>
-                        </div>
-                        <div class="row justify-content-center g-2 g-md-3" role="tablist" aria-label="Studio services">
-                            <div class="col-6 col-lg-3">
-                                <button type="button" class="service-box active" data-service="web" role="tab" aria-selected="true">
-                                    <i class="fa-solid fa-globe"></i>
-                                    <h4 class="h5">Web Design</h4>
-                                    <p class="small d-none d-lg-block mb-0">Responsive, enduring websites.</p>
-                                </button>
-                            </div>
-                            <div class="col-6 col-lg-3">
-                                <button type="button" class="service-box" data-service="branding" role="tab" aria-selected="false">
-                                    <i class="fa-solid fa-palette"></i>
-                                    <h4 class="h5">Creative Branding</h4>
-                                    <p class="small d-none d-lg-block mb-0">Identities &amp; brand assets.</p>
-                                </button>
-                            </div>
-                            <div class="col-6 col-lg-3">
-                                <button type="button" class="service-box" data-service="edits" role="tab" aria-selected="false">
-                                    <i class="fa-solid fa-sliders"></i>
-                                    <h4 class="h5">Basic Edits</h4>
-                                    <p class="small d-none d-lg-block mb-0">Clean media &amp; audio edits.</p>
-                                </button>
-                            </div>
-                            <div class="col-6 col-lg-3">
-                                <button type="button" class="service-box service-box-featured" data-service="perks" role="tab" aria-selected="false">
-                                    <i class="fa-solid fa-masks-theater"></i>
-                                    <h4 class="h5">Industry Perks</h4>
-                                    <p class="small d-none d-lg-block mb-0">EQUITY® &amp; DCD® members.</p>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="service-showcase mt-3 mt-md-4" id="serviceShowcase" role="tabpanel" aria-live="polite">
-                            <div class="row align-items-center g-3 g-md-4">
-                                <div class="col-12 col-lg-5 text-center text-lg-start">
-                                    <span class="showcase-index" id="showcaseIndex">01 · Discipline</span>
-                                    <h4 class="showcase-title mt-1 mb-2" id="showcaseTitle">Web Design</h4>
-                                    <p class="showcase-desc mb-3" id="showcaseDesc">
-                                        Thoughtfully structured websites built from the ground up—balancing visual restraint, speed, and effortless usability.
-                                    </p>
-                                    <a href="#contact" class="showcase-cta" id="showcaseCta">
-                                        Discuss this <i class="fa-solid fa-arrow-right ms-1"></i>
-                                    </a>
-                                </div>
-                                <div class="col-12 col-lg-7">
-                                    <div class="showcase-tags" id="showcaseTags">
-                                        <span class="service-tag">Responsive Design</span>
-                                        <span class="service-tag">SEO Optimisation</span>
-                                        <span class="service-tag">CMS Integration</span>
-                                        <span class="service-tag">Domain Transfers</span>
-                                        <span class="service-tag">Bespoke Styling</span>
-                                        <span class="service-tag">Performance Tuning</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Slide 4: Case-by-Case / Bespoke -->
-                <section class="project-section" id="pricing" data-section="light">
-                    <div class="bg-container reveal slide-4-bg"></div>
-                    <div class="grain-overlay" aria-hidden="true"></div>
-                    <div class="container text-center px-3 px-md-4 project-info">
-                        <div class="row justify-content-center">
-                            <div class="col-12 col-md-10 col-lg-9 col-xl-8">
-                                <div class="bespoke-box">
-                                    <h2 class="eyebrow-tag mb-2">Tailored Commissions</h2>
-                                    <h3 class="display-5 text-ivory mb-4">Bespoke Scope.<br><em>Built Around Your Vision.</em></h3>
-                                    <p class="lead mb-4 text-ivory-soft">
-                                        No two projects share the same rhythm or requirements. Instead of fixed packages, every commission is scoped individually—giving you clarity on deliverables, timeline, and investment from the outset.
-                                    </p>
-                                    <ul class="list-unstyled text-start d-inline-block mb-0 text-ivory-soft bespoke-list">
-                                        <li class="mb-3"><i class="me-3 fa-solid fa-check"></i>Clear, bespoke proposals shaped around your exact scope.</li>
-                                        <li class="mb-3"><i class="me-3 fa-solid fa-check"></i>Flexible from focused single pieces to complete brand identities.</li>
-                                        <li><i class="me-3 fa-solid fa-check"></i>Dedicated rates for Equity &amp; DCD industry members.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Slide 5: Contact -->
-                <section class="project-section" id="contact" data-section="dark">
-                    <div class="bg-container reveal slide-5-bg"></div>
-                    <div class="container px-3 px-md-4 project-info">
-                        <div class="row align-items-center g-4 g-lg-5">
-                            <div class="col-12 col-md-10 col-lg-6 mb-4 mb-lg-0 mx-auto mx-lg-0">
-                                <h2 class="eyebrow-tag eyebrow-dark mb-2">Get in touch</h2>
-                                <h3 class="display-4 text-ink mb-3">Let's create something <em>lasting.</em></h3>
-                                <p class="lead text-stone mt-2 mb-4 mb-lg-5">
-                                    Ready to discuss your commission? Reach out directly to explore how we can bring your vision to life.
-                                </p>
-                                <a href="mailto:contact.simmonsstudio@gmail.com" class="contact-btn">
-                                    <i class="fa-solid fa-envelope"></i>
-                                    <div>
-                                        <strong class="d-block">Email Me</strong>
-                                        <span class="small text-stone">contact.simmonsstudio@gmail.com</span>
-                                    </div>
-                                </a>
-                                <a href="https://wa.me/447557813671" class="contact-btn contact-btn-whatsapp">
-                                    <i class="fa-brands fa-whatsapp"></i>
-                                    <div>
-                                        <strong class="d-block">WhatsApp</strong>
-                                        <span class="small text-stone">Chat directly via App</span>
-                                    </div>
-                                </a>
-                            </div>
-                            <div class="col-12 col-md-8 col-lg-5 offset-lg-1 text-center mx-auto mx-lg-0">
-                                <div class="studio-card">
-                                    <div class="studio-seal mb-3 mb-md-4">
-                                        <img src="assets/img/logo-gold.png" alt="Simmons Studio Monogram">
-                                    </div>
-                                    <h4 class="text-ink mb-1">William Simmons</h4>
-                                    <p class="studio-role mb-4">Founder &amp; Creative Director · Simmons Studio</p>
-                                    <div class="studio-divider mx-auto mb-4"></div>
-                                    <div class="d-flex justify-content-center gap-4">
-                                        <a class="social-icon" href="https://www.linkedin.com/in/william-j-l-simmons/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                                        <a class="social-icon" href="https://www.instagram.com/simmons.studio.uk" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
+    <header>
+        <nav class="navbar" id="mainNav" aria-label="Primary navigation">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="#home">
+                    <img class="brand-logo logo-light me-2" src="assets/img/logo26.png" alt="Simmons Studio Monogram">
+                    <img class="brand-logo logo-dark me-2" src="logo26-dark.png" alt="Simmons Studio Monogram">
+                    <span class="brand-wordmark">Simmons Studio</span>
+                </a>
+                <button type="button" class="nav-toggle d-md-none" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+                    <span class="nav-toggle-line"></span>
+                    <span class="nav-toggle-line"></span>
+                </button>
+                <ul class="nav-links" id="navMenu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
             </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section 1: Hero -->
+        <section class="studio-section hero-section" id="home" data-nav-theme="light" aria-labelledby="heroHeading">
+            <div class="grain-overlay" aria-hidden="true"></div>
+            <div class="container text-center px-3 px-md-4 section-inner">
+                <img class="img-fluid hero-logo mb-3 mb-md-4" src="assets/img/logo26.png" alt="Simmons Studio">
+                <p class="eyebrow-tag mb-2">Simmons Studio</p>
+                <h1 class="display-5 text-ivory mb-2 mb-md-3" id="heroHeading">Helping you with</h1>
+                <p class="display-6 hero-typing mb-3 mb-md-4" aria-live="polite"><span class="typing-text"></span><span class="typing-cursor" aria-hidden="true"></span></p>
+                <p class="text-ivory-muted mx-auto px-2 px-md-0 hero-subtitle">
+                    Refined, purposeful, and bespoke digital craft—thoughtfully designed to elevate your brand with effortless clarity.
+                </p>
+                <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+                    <span>Explore</span><br>
+                    <i class="mt-2 fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 2: About -->
+        <section class="studio-section about-section" id="about" data-nav-theme="light" aria-labelledby="aboutHeading">
+            <div class="grain-overlay" aria-hidden="true"></div>
+            <div class="container px-3 px-md-4 section-inner">
+                <div class="row align-items-center justify-content-center g-4 g-lg-5">
+                    <div class="col-12 col-md-7 col-lg-5 text-center text-lg-start order-2 order-md-1 reveal-up">
+                        <h2 class="eyebrow-tag mb-2" id="aboutHeading">The Studio</h2>
+                        <h3 class="display-5 text-ivory mb-4">Crafted with <em>Intention.</em></h3>
+                        <p class="lead editorial-quote ps-3 mb-4 text-ivory-soft">
+                            Good design should feel effortless—built on structure, restraint, and an eye for detail.
+                        </p>
+                        <p class="text-ivory-muted mb-0">
+                            Before founding Simmons Studio, I spent years performing with the English and Estonian National Ballets. That world taught me how much quiet preparation goes into making something look natural. Today, I bring that same sensibility to digital work—shaping websites, brands, and media that feel composed, personal, and built to last.
+                        </p>
+                    </div>
+                    <div class="col-8 col-sm-6 col-md-5 col-lg-5 offset-lg-1 order-1 order-md-2 reveal-up">
+                        <figure class="portrait-editorial mb-0 mx-auto">
+                            <div class="portrait-frame">
+                                <img src="assets/img/profile.png" alt="William Simmons, Founder of Simmons Studio" loading="lazy">
+                            </div>
+                            <figcaption class="portrait-caption">William Simmons · Founder</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Services -->
+        <section class="studio-section services-section" id="services" data-nav-theme="dark" aria-labelledby="servicesHeading">
+            <div class="container px-3 px-md-4 section-inner">
+                <div class="text-center mb-4 mb-md-5 reveal-up">
+                    <h2 class="eyebrow-tag eyebrow-dark mb-1" id="servicesHeading">Studio Disciplines</h2>
+                    <h3 class="display-6 text-ink mb-0">Comprehensive Digital Solutions</h3>
+                </div>
+                <div class="row justify-content-center g-2 g-md-3 reveal-up" role="tablist" aria-label="Studio services">
+                    <div class="col-6 col-lg-3">
+                        <button type="button" class="service-box active" data-service="web" role="tab" aria-selected="true">
+                            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                            <h4 class="h5">Web Design</h4>
+                            <p class="small d-none d-lg-block mb-0">Responsive, enduring websites.</p>
+                        </button>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <button type="button" class="service-box" data-service="branding" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                            <h4 class="h5">Creative Branding</h4>
+                            <p class="small d-none d-lg-block mb-0">Identities &amp; brand assets.</p>
+                        </button>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <button type="button" class="service-box" data-service="edits" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                            <h4 class="h5">Basic Edits</h4>
+                            <p class="small d-none d-lg-block mb-0">Clean media &amp; audio edits.</p>
+                        </button>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <button type="button" class="service-box service-box-featured" data-service="perks" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-masks-theater" aria-hidden="true"></i>
+                            <h4 class="h5">Industry Perks</h4>
+                            <p class="small d-none d-lg-block mb-0">EQUITY® &amp; DCD® members.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="service-showcase mt-3 mt-md-4 reveal-up" id="serviceShowcase" role="tabpanel" aria-live="polite">
+                    <div class="row align-items-center g-3 g-md-4">
+                        <div class="col-12 col-lg-5 text-center text-lg-start">
+                            <span class="showcase-index" id="showcaseIndex">01 · Discipline</span>
+                            <h4 class="showcase-title mt-1 mb-2" id="showcaseTitle">Web Design</h4>
+                            <p class="showcase-desc mb-3" id="showcaseDesc">
+                                Thoughtfully structured websites built from the ground up—balancing visual restraint, speed, and effortless usability.
+                            </p>
+                            <a href="#contact" class="showcase-cta" id="showcaseCta">
+                                Discuss this <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="col-12 col-lg-7">
+                            <div class="showcase-tags" id="showcaseTags">
+                                <span class="service-tag">Responsive Design</span>
+                                <span class="service-tag">SEO Optimisation</span>
+                                <span class="service-tag">CMS Integration</span>
+                                <span class="service-tag">Domain Transfers</span>
+                                <span class="service-tag">Bespoke Styling</span>
+                                <span class="service-tag">Performance Tuning</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Tailored Commissions / Pricing -->
+        <section class="studio-section pricing-section" id="pricing" data-nav-theme="light" aria-labelledby="pricingHeading">
+            <div class="grain-overlay" aria-hidden="true"></div>
+            <div class="container text-center px-3 px-md-4 section-inner">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-10 col-lg-9 col-xl-8 reveal-up">
+                        <div class="bespoke-box">
+                            <h2 class="eyebrow-tag mb-2" id="pricingHeading">Tailored Commissions</h2>
+                            <h3 class="display-5 text-ivory mb-4">Bespoke Scope.<br><em>Built Around Your Vision.</em></h3>
+                            <p class="lead mb-4 text-ivory-soft">
+                                No two projects share the same rhythm or requirements. Instead of fixed packages, every commission is scoped individually—giving you clarity on deliverables, timeline, and investment from the outset.
+                            </p>
+                            <ul class="list-unstyled text-start d-inline-block mb-0 text-ivory-soft bespoke-list">
+                                <li class="mb-3"><i class="me-3 fa-solid fa-check" aria-hidden="true"></i>Clear, bespoke proposals shaped around your exact scope.</li>
+                                <li class="mb-3"><i class="me-3 fa-solid fa-check" aria-hidden="true"></i>Flexible from focused single pieces to complete brand identities.</li>
+                                <li><i class="me-3 fa-solid fa-check" aria-hidden="true"></i>Dedicated rates for Equity &amp; DCD industry members.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Contact -->
+        <section class="studio-section contact-section" id="contact" data-nav-theme="dark" aria-labelledby="contactHeading">
+            <div class="container px-3 px-md-4 section-inner">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-12 col-md-10 col-lg-6 mb-4 mb-lg-0 mx-auto mx-lg-0 reveal-up">
+                        <h2 class="eyebrow-tag eyebrow-dark mb-2" id="contactHeading">Get in touch</h2>
+                        <h3 class="display-4 text-ink mb-3">Let's create something <em>lasting.</em></h3>
+                        <p class="lead text-stone mt-2 mb-4 mb-lg-5">
+                            Ready to discuss your commission? Reach out directly to explore how we can bring your vision to life.
+                        </p>
+                        <a href="mailto:contact.simmonsstudio@gmail.com" class="contact-btn">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <div>
+                                <strong class="d-block">Email Me</strong>
+                                <span class="small text-stone">contact.simmonsstudio@gmail.com</span>
+                            </div>
+                        </a>
+                        <a href="https://wa.me/447557813671" target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn-whatsapp">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            <div>
+                                <strong class="d-block">WhatsApp</strong>
+                                <span class="small text-stone">Chat directly via App</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-12 col-md-8 col-lg-5 offset-lg-1 text-center mx-auto mx-lg-0 reveal-up">
+                        <div class="studio-card">
+                            <div class="studio-seal mb-3 mb-md-4">
+                                <img src="assets/img/logo-gold.png" alt="Simmons Studio Gold Monogram" loading="lazy">
+                            </div>
+                            <h4 class="text-ink mb-1">William Simmons</h4>
+                            <p class="studio-role mb-4">Founder &amp; Creative Director · Simmons Studio</p>
+                            <div class="studio-divider mx-auto mb-4"></div>
+                            <div class="d-flex justify-content-center gap-4">
+                                <a class="social-icon" href="https://www.linkedin.com/in/william-j-l-simmons/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                                <a class="social-icon" href="https://www.instagram.com/simmons.studio.uk" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="studio-footer">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+            <p class="mb-0">© <span id="footerYear">2026</span> Simmons Studio. All rights reserved.</p>
+            <button type="button" class="cookie-prefs-link" id="openCookiePrefs">Cookie Preferences</button>
         </div>
-    </div>
+    </footer>
 
     <!-- Floating Contact Menu -->
     <div class="floating-contact" id="floatingContact">
         <div class="floating-contact-menu" id="floatingContactMenu" role="menu" aria-label="Contact options">
             <a href="mailto:contact.simmonsstudio@gmail.com" class="floating-contact-item" role="menuitem">
-                <i class="fa-solid fa-envelope"></i>
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                 <span>Email</span>
             </a>
             <a href="https://wa.me/447557813671" target="_blank" rel="noopener noreferrer" class="floating-contact-item floating-contact-whatsapp" role="menuitem">
-                <i class="fa-brands fa-whatsapp"></i>
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                 <span>WhatsApp</span>
             </a>
         </div>
         <button type="button" class="floating-contact-btn" id="floatingContactBtn" aria-label="Open contact menu" aria-expanded="false" aria-controls="floatingContactMenu">
-            <i class="fa-solid fa-paper-plane"></i>
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
         </button>
     </div>
 
+    <!-- GDPR Basic Cookie Banner -->
+    <aside class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" aria-hidden="true">
+        <p class="cookie-text mb-3">
+            Simmons Studio uses basic analytics cookies to understand site visits and improve your experience. No advertising or tracking cookies are used.
+        </p>
+        <div class="d-flex gap-2">
+            <button type="button" class="cookie-btn cookie-btn-accept" id="cookieAccept">Accept</button>
+            <button type="button" class="cookie-btn cookie-btn-decline" id="cookieDecline">Decline</button>
+        </div>
+    </aside>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="assets/js/index1.js"></script>
