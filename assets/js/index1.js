@@ -222,56 +222,83 @@ if (floatingContact && floatingContactBtn) {
 }
 
 // --- GDPR Basic Cookie Consent + Google Analytics ---
-const CONSENT_KEY = 'simmons_cookie_consent';
-const cookieBanner = document.getElementById('cookieBanner');
-const cookieAccept = document.getElementById('cookieAccept');
-const cookieDecline = document.getElementById('cookieDecline');
-const openCookiePrefs = document.getElementById('openCookiePrefs');
+(function initCookieConsent() {
+    const CONSENT_KEY = 'simmons_cookie_consent';
+    const cookieBanner = document.getElementById('cookieBanner');
+    const cookieAccept = document.getElementById('cookieAccept');
+    const cookieDecline = document.getElementById('cookieDecline');
+    const openCookiePrefs = document.getElementById('openCookiePrefs');
 
-function applyAnalyticsConsent(granted) {
-    if (typeof gtag === 'function') {
-        gtag('consent', 'update', {
-            analytics_storage: granted ? 'granted' : 'denied',
-            ad_storage: 'denied',
-            ad_user_data: 'denied',
-            ad_personalization: 'denied'
+    function getSavedConsent() {
+        try {
+            return localStorage.getItem(CONSENT_KEY);
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function saveConsent(value) {
+        try {
+            localStorage.setItem(CONSENT_KEY, value);
+        } catch (err) {
+            // Ignore storage errors in restricted browsing modes
+        }
+    }
+
+    function applyAnalyticsConsent(granted) {
+        try {
+            if (typeof gtag === 'function') {
+                gtag('consent', 'update', {
+                    analytics_storage: granted ? 'granted' : 'denied',
+                    ad_storage: 'denied',
+                    ad_user_data: 'denied',
+                    ad_personalization: 'denied'
+                });
+            }
+        } catch (err) {
+            // Ignore if gtag is blocked by an ad-blocker
+        }
+    }
+
+    function showCookieBanner(show) {
+        if (!cookieBanner) return;
+        cookieBanner.classList.toggle('visible', show);
+        cookieBanner.setAttribute('aria-hidden', String(!show));
+    }
+
+    const savedConsent = getSavedConsent();
+    if (savedConsent === 'accepted') {
+        applyAnalyticsConsent(true);
+    } else if (savedConsent === 'declined') {
+        applyAnalyticsConsent(false);
+    } else {
+        setTimeout(() => showCookieBanner(true), 600);
+    }
+
+    if (cookieAccept) {
+        cookieAccept.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            showCookieBanner(false);
+            saveConsent('accepted');
+            applyAnalyticsConsent(true);
         });
     }
-}
 
-function showCookieBanner(show) {
-    if (!cookieBanner) return;
-    cookieBanner.classList.toggle('visible', show);
-    cookieBanner.setAttribute('aria-hidden', String(!show));
-}
+    if (cookieDecline) {
+        cookieDecline.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            showCookieBanner(false);
+            saveConsent('declined');
+            applyAnalyticsConsent(false);
+        });
+    }
 
-const savedConsent = localStorage.getItem(CONSENT_KEY);
-if (savedConsent === 'accepted') {
-    applyAnalyticsConsent(true);
-} else if (savedConsent === 'declined') {
-    applyAnalyticsConsent(false);
-} else {
-    setTimeout(() => showCookieBanner(true), 600);
-}
-
-if (cookieAccept) {
-    cookieAccept.addEventListener('click', () => {
-        localStorage.setItem(CONSENT_KEY, 'accepted');
-        applyAnalyticsConsent(true);
-        showCookieBanner(false);
-    });
-}
-
-if (cookieDecline) {
-    cookieDecline.addEventListener('click', () => {
-        localStorage.setItem(CONSENT_KEY, 'declined');
-        applyAnalyticsConsent(false);
-        showCookieBanner(false);
-    });
-}
-
-if (openCookiePrefs) {
-    openCookiePrefs.addEventListener('click', () => {
-        showCookieBanner(true);
-    });
-}
+    if (openCookiePrefs) {
+        openCookiePrefs.addEventListener('click', (e) => {
+            e.preventDefault();
+            showCookieBanner(true);
+        });
+    }
+})();
