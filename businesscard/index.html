@@ -202,6 +202,24 @@
                     ? foldVCardLine(`PHOTO;ENCODING=b;TYPE=JPEG:${cachedPhotoBase64}`)
                     : 'PHOTO;VALUE=URI:https://simmons-studio.uk/assets/img/logo-gold.png';
 
+                const isApple = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
+                const extraUrls = isApple
+                    ? [
+                        'URL;TYPE=WORK:https://simmons-studio.uk',
+                        'item1.URL:https://simmons-studio.uk/businesscard',
+                        'item1.X-ABLabel:Business Card',
+                        'item2.URL:https://www.linkedin.com/in/william-j-l-simmons/',
+                        'item2.X-ABLabel:LinkedIn',
+                        'item3.URL:https://www.instagram.com/simmons.studio.uk',
+                        'item3.X-ABLabel:Instagram'
+                    ]
+                    : [
+                        'URL:https://simmons-studio.uk',
+                        'URL:https://simmons-studio.uk/businesscard',
+                        'URL:https://www.linkedin.com/in/william-j-l-simmons/',
+                        'URL:https://www.instagram.com/simmons.studio.uk'
+                    ];
+
                 const vcard = [
                     'BEGIN:VCARD',
                     'VERSION:3.0',
@@ -210,13 +228,7 @@
                     'ORG:Simmons Studio',
                     'TEL;TYPE=CELL,VOICE:+447557813671',
                     'EMAIL;TYPE=INTERNET,WORK:info@simmons-studio.uk',
-                    'URL;TYPE=WORK:https://simmons-studio.uk',
-                    'item1.URL:https://simmons-studio.uk/businesscard',
-                    'item1.X-ABLabel:Business Card',
-                    'item2.URL:https://www.linkedin.com/in/william-j-l-simmons/',
-                    'item2.X-ABLabel:LinkedIn',
-                    'item3.URL:https://www.instagram.com/simmons.studio.uk',
-                    'item3.X-ABLabel:Instagram',
+                    ...extraUrls,
                     photoLine,
                     'NOTE:Web Design, Creative Branding & Digital Media — Simmons Studio',
                     'END:VCARD'

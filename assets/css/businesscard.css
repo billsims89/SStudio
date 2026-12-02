@@ -433,36 +433,93 @@ body {
   75%, 100% { left: 160%; }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 520px) {
   .card-stage {
-    padding: 0.75rem;
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: 100vh;
+    height: 100dvh;
+    align-items: stretch;
+  }
+
+  .vcard-shell {
+    max-width: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .vcard-top-border {
+    border-radius: 0;
   }
 
   .vcard-top {
-    padding: 1.65rem 1.35rem 2.9rem;
+    padding: max(1.35rem, env(safe-area-inset-top)) 1.35rem 2.35rem;
+    flex-shrink: 0;
+  }
+
+  .vcard-brand {
+    margin-bottom: 1.35rem;
   }
 
   .vcard-name {
-    font-size: 2rem;
+    font-size: 1.95rem;
   }
 
   .card-portrait-wrap {
-    width: 140px;
-    height: 140px;
+    width: 134px;
+    height: 134px;
     right: 1rem;
-    bottom: -54px;
+    bottom: -52px;
   }
 
   .card-portrait {
-    width: 116px;
-    height: 116px;
+    width: 112px;
+    height: 112px;
   }
 
   .vcard-bio {
-    padding: 3.9rem 1.35rem 1.25rem;
+    padding: 3.55rem 1.35rem 1.05rem;
+    flex-shrink: 0;
+  }
+
+  .vcard-bio p {
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 
   .vcard-body {
-    padding: 1.2rem 1.25rem 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem 1.25rem max(1.15rem, env(safe-area-inset-bottom));
+  }
+
+  .vcard-list {
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .vcard-row {
+    padding: 0.62rem 0.85rem;
+  }
+
+  .vcard-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.88rem;
+  }
+
+  .vcard-socials {
+    margin-bottom: 0.75rem;
+  }
+
+  .save-contact-btn {
+    padding: 0.85rem 1.1rem;
   }
 }
