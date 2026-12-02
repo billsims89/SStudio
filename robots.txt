@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://simmons-studio.uk/sitemap.xml
