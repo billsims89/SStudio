@@ -125,25 +125,21 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
 // --- Interactive Services Spotlight ---
 const serviceData = {
     web: {
-        index: '01 · Discipline',
         title: 'Web Design',
         desc: 'Thoughtfully structured websites built from the ground up—balancing visual restraint, speed, and effortless usability.',
         tags: ['Responsive Design', 'SEO Optimisation', 'CMS Integration', 'Domain Transfers', 'Bespoke Styling', 'Performance Tuning']
     },
     branding: {
-        index: '02 · Discipline',
         title: 'Creative Branding',
         desc: 'Cohesive visual identities and ready-to-use brand assets designed to feel unmistakable across digital and print.',
         tags: ['Logo & Monogram Systems', 'Colour & Type Suites', 'Brand Guidelines', 'Social Asset Kits', 'Print-Ready Collateral', 'Brand Refresh']
     },
     edits: {
-        index: '03 · Discipline',
         title: 'Basic Edits',
         desc: 'Clean, foundational media and audio editing to give your reels, recordings, and imagery a composed finish.',
         tags: ['Video Cuts & Reels', 'Colour & Light Grading', 'Audio Cleanup', 'Podcast & Voice Edits', 'Format Conversion', 'Subtitles & Captions']
     },
     perks: {
-        index: '04 · Community',
         title: 'Industry Perks',
         desc: 'Dedicated studio rates and flexible pacing for performing artists, creatives, and members of EQUITY® & DCD®.',
         tags: ['EQUITY® Member Rates', 'DCD® Member Rates', 'Performer Portfolios', 'Showreel & Audition Sites', 'Flexible Timelines', 'Priority Consultation']
@@ -151,7 +147,6 @@ const serviceData = {
 };
 
 const serviceTabs = document.querySelectorAll('.service-box[data-service]');
-const showcaseIndex = document.getElementById('showcaseIndex');
 const showcaseTitle = document.getElementById('showcaseTitle');
 const showcaseDesc = document.getElementById('showcaseDesc');
 const showcaseTags = document.getElementById('showcaseTags');
@@ -167,7 +162,6 @@ if (serviceTabs.length && showcaseTitle && showcaseTags) {
             tab.setAttribute('aria-selected', String(isActive));
         });
 
-        showcaseIndex.textContent = data.index;
         showcaseTitle.textContent = data.title;
         showcaseDesc.textContent = data.desc;
         showcaseTags.innerHTML = data.tags
@@ -176,7 +170,7 @@ if (serviceTabs.length && showcaseTitle && showcaseTags) {
 
         if (typeof gsap !== 'undefined') {
             gsap.fromTo(
-                [showcaseIndex, showcaseTitle, showcaseDesc],
+                [showcaseTitle, showcaseDesc],
                 { opacity: 0, y: 8 },
                 { opacity: 1, y: 0, duration: 0.3, stagger: 0.04, ease: 'power2.out' }
             );
