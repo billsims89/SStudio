@@ -126,22 +126,22 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
 const serviceData = {
     web: {
         title: 'Web Design',
-        desc: 'Thoughtfully structured websites built from the ground up—balancing visual restraint, speed, and effortless usability.',
+        desc: 'Websites built properly from the ground up—clean, fast, and easy for people to actually use.',
         tags: ['Responsive Design', 'SEO Optimisation', 'CMS Integration', 'Domain Transfers', 'Bespoke Styling', 'Performance Tuning']
     },
     branding: {
         title: 'Creative Branding',
-        desc: 'Cohesive visual identities and ready-to-use brand assets designed to feel unmistakable across digital and print.',
+        desc: 'Logos, colour palettes, and brand assets put together so everything you share feels consistent and like you.',
         tags: ['Logo & Monogram Systems', 'Colour & Type Suites', 'Brand Guidelines', 'Social Asset Kits', 'Print-Ready Collateral', 'Brand Refresh']
     },
     edits: {
         title: 'Basic Edits',
-        desc: 'Clean, foundational media and audio editing to give your reels, recordings, and imagery a composed finish.',
+        desc: 'Clean, straightforward editing for video, photos, and audio—giving your work a tidy, finished feel.',
         tags: ['Video Cuts & Reels', 'Colour & Light Grading', 'Audio Cleanup', 'Podcast & Voice Edits', 'Format Conversion', 'Subtitles & Captions']
     },
     perks: {
         title: 'Industry Perks',
-        desc: 'Dedicated studio rates and flexible pacing for performing artists, creatives, and members of EQUITY® & DCD®.',
+        desc: 'Fair rates and flexible scheduling for fellow performers, creatives, and members of EQUITY® & DCD®.',
         tags: ['EQUITY® Member Rates', 'DCD® Member Rates', 'Performer Portfolios', 'Showreel & Audition Sites', 'Flexible Timelines', 'Priority Consultation']
     }
 };
