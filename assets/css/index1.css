@@ -29,7 +29,7 @@ html {
   overflow-x: hidden;
   width: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 0;
 }
 
 body {
@@ -277,8 +277,17 @@ p {
 .studio-section {
   position: relative;
   width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  padding: clamp(5rem, 9vw, 8.5rem) 0;
+  padding: 5.75rem 0 3.5rem;
+}
+
+.contact-section {
+  min-height: calc(100vh - 70px);
+  min-height: calc(100svh - 70px);
 }
 
 .section-inner {
